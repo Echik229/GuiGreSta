@@ -1,0 +1,47 @@
+/**
+ * Тихая страница — логика списка стихов (poems.html)
+ */
+
+const appContainer = $('#app');
+
+function renderIndexView() {
+  const yearsGroups = {};
+  poemsList.forEach((poem, index) => {
+    const year = poem.d.slice(0, 4);
+    (yearsGroups[year] = yearsGroups[year] || []).push(index);
+  });
+
+  let html = `<div class="view idx"><p class="meta">Стихи · ${poemsList.length}</p>`;
+  for (const year in yearsGroups) {
+    html += `<h2><span>${year}</span><span>${yearsGroups[year].length}</span></h2><ol>`;
+    yearsGroups[year].forEach((index) => {
+      const poem = poemsList[index];
+      const markedSymbol = poem.m ? '<span class="h" aria-label="отмечено автором">♡</span>' : '';
+      const shortDate = formatPoemDate(poem.d).replace(/ \d{4}$/, '');
+      html += `<li><a href="reader.html?p=${index + 1}"><span class="n">${index + 1}</span><span class="t">${esc(poem.t)}${markedSymbol}</span><span class="d">${shortDate}</span></a></li>`;
+    });
+    html += '</ol>';
+  }
+  html += '<p class="legend">♡ — стихи, отмеченные автором</p></div>';
+  return html;
+}
+
+async function initPoems() {
+  if (appContainer) {
+    appContainer.innerHTML = '<div class="view"><p class="loading">загружается…</p></div>';
+  }
+  try {
+    await loadPoemsList();
+  } catch (err) {
+    showLoadError(err.message);
+    return;
+  }
+  if (appContainer) {
+    appContainer.innerHTML = renderIndexView();
+  }
+  document.title = 'Стихи · Тихая страница';
+  scrollTo(0, 0);
+  handleScrollProgress();
+}
+
+initPoems();
