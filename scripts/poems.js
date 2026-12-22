@@ -1,5 +1,5 @@
 /**
- * Тихая страница — логика списка стихов (index.html)
+ * Тихая страница — логика списка стихов (poems.html)
  */
 
 const appContainer = $('#app');
@@ -26,7 +26,7 @@ function renderIndexView() {
   return html;
 }
 
-async function initIndex() {
+async function initPoems() {
   if (appContainer) {
     appContainer.innerHTML = '<div class="view"><p class="loading">загружается…</p></div>';
   }
@@ -39,9 +39,9 @@ async function initIndex() {
   if (appContainer) {
     appContainer.innerHTML = renderIndexView();
   }
-  document.title = 'Тихая страница';
+  document.title = 'Стихи · Тихая страница';
   scrollTo(0, 0);
   handleScrollProgress();
 }
 
-initIndex();
+initPoems();

@@ -10,14 +10,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="home">
 
 <header class="top">
-  <a class="mark" href="index.html" aria-label="К оглавлению"><svg id="fan" viewBox="0 0 60 34" aria-hidden="true"></svg></a>
+  <a class="mark" href="index.html" aria-label="На главную"><svg id="fan" viewBox="0 0 60 34" aria-hidden="true"></svg></a>
   <nav class="sections" aria-label="Разделы">
-    <a href="index.html" id="nav-poems" aria-current="page">Стихи</a>
+    <a href="poems.html" id="nav-poems">Стихи</a>
     <a href="javascript:void(0);" onclick="return false;">Книги</a>
-    <a href="javascript:void(0);" onclick="return false;">Для моей любви</a>
     <a href="javascript:void(0);" onclick="return false;">???</a>
   </nav>
   <div class="tools">
@@ -28,10 +27,16 @@
 </header>
 
 <main id="app" tabindex="-1">
-  <div class="view"><p class="loading">загружается…</p></div>
+  <div class="view main-hero">
+    <svg id="large-fan" class="large-fan" viewBox="0 0 60 34" aria-hidden="true"></svg>
+    <blockquote class="main-quote" id="quote-container">
+      <p class="loading">загружается…</p>
+    </blockquote>
+  </div>
 </main>
 
-<script src="common.js"></script>
-<script src="index.js"></script>
+<script src="scripts/common.js"></script>
+<script src="scripts/transition.js"></script>
+<script src="scripts/index.js"></script>
 </body>
 </html>

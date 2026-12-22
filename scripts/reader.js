@@ -57,7 +57,7 @@ async function renderPoemView(poemNumber) {
         ${prevPoem ? `<a href="reader.html?p=${poemNumber - 1}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
         ${nextPoem ? `<a class="nx" href="reader.html?p=${poemNumber + 1}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
       </div>
-      <p class="back"><a href="index.html">(к оглавлению)</a></p>
+      <p class="back"><a href="poems.html">(к оглавлению)</a></p>
     </article>
   `;
 
@@ -94,7 +94,7 @@ addEventListener('keydown', (event) => {
   } else if (event.key === 'ArrowRight' && poemNumber < poemsList.length) {
     location.href = `reader.html?p=${poemNumber + 1}`;
   } else if (event.key === 'Escape') {
-    location.href = 'index.html';
+    location.href = 'poems.html';
   }
 });
 

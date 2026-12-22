@@ -52,6 +52,7 @@ function showLoadError(message) {
 
 // Парсинг файла оглавления list.md
 function parsePoemsList(markdown) {
+  poemsList.length = 0;
   markdown.split(/\r?\n/).forEach((line) => {
     const match = line.match(/^(\[x\]|\[ \]) (\d{4}-\d{2}-\d{2}) \| ([^|]+?) \| (.+?)(?: \| (.+))?$/);
     if (match) {
@@ -69,9 +70,25 @@ function parsePoemsList(markdown) {
 async function loadPoemsList() {
   if (poemsReadyPromise) return poemsReadyPromise;
   poemsReadyPromise = (async () => {
-    const response = await fetch('./list.md', { cache: 'no-cache' });
-    if (!response.ok) throw new Error('list.md: HTTP ' + response.status);
-    parsePoemsList(await response.text());
+    // Быстрая загрузка из кэша localStorage для мгновенного рендеринга без задержки сети
+    const cached = store.get('cached_list_md');
+    if (cached && !poemsList.length) {
+      parsePoemsList(cached);
+    }
+
+    try {
+      const response = await fetch('./list.md', { cache: 'no-cache' });
+      if (response.ok) {
+        const text = await response.text();
+        store.set('cached_list_md', text);
+        if (!poemsList.length) {
+          parsePoemsList(text);
+        }
+      }
+    } catch (e) {
+      if (!poemsList.length) throw new Error('list.md не удалось загрузить');
+    }
+
     if (!poemsList.length) throw new Error('list.md пуст или не распознан');
   })();
   return poemsReadyPromise;
