@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Книги · Тихая страница</title>
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/svg+xml" href="resources/icon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="resources/icon-192.png">
+<link rel="apple-touch-icon" href="resources/icon-192.png">
+<meta name="theme-color" content="#0e1014">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="top">
+  <a class="mark" href="index.html" aria-label="На главную"><svg id="fan" viewBox="0 0 60 34" aria-hidden="true"></svg></a>
+  <nav class="sections" aria-label="Разделы">
+    <a href="poems.html?v=67-1" id="nav-poems">Стихи</a>
+    <a href="books.html" id="nav-books" aria-current="page">Книги</a>
+    <a href="javascript:void(0);" onclick="return false;">???</a>
+  </nav>
+  <div class="tools">
+    <button class="a1" id="smaller" aria-label="Меньше текст">A</button>
+    <button class="a2" id="bigger" aria-label="Больше текст">A</button>
+    <button id="theme" aria-label="Светлая или тёмная тема"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="10" r="6.2"/><path d="M10 3.8a6.2 6.2 0 0 1 0 12.4a4.6 6.2 0 0 0 0-12.4z" fill="currentColor" stroke="none"/></svg></button>
+  </div>
+</header>
+
+<main id="app" tabindex="-1">
+  <div class="view main-hero">
+    <svg id="large-fan" class="large-fan" viewBox="0 0 60 34" aria-hidden="true"></svg>
+    <blockquote class="main-quote" id="quote-container">
+      <p>Когда нибудь реки омоют и эту поляну...</p>
+    </blockquote>
+  </div>
+</main>
+
+<script src="scripts/common.js"></script>
+<script src="scripts/transition.js"></script>
+<script>initLargeFanState(false);</script>
+</body>
+</html>
