@@ -11,14 +11,18 @@ function renderIndexView() {
     (yearsGroups[year] = yearsGroups[year] || []).push(index);
   });
 
-  let html = `<div class="view idx"><p class="meta">Стихи · ${poemsList.length}</p>`;
+  let html = `<div class="view idx"><p class="meta">Стихи · № 1–${poemsList[poemsList.length - 1].number}</p>`;
   for (const year in yearsGroups) {
     html += `<h2><span>${year}</span><span>${yearsGroups[year].length}</span></h2><ol>`;
     yearsGroups[year].forEach((index) => {
       const poem = poemsList[index];
+      const previous = poemsList[index - 1];
+      for (let n = previous ? previous.number + 1 : 1; n < poem.number; n++) {
+        html += `<li><span class="n">${n}.</span></li>`;
+      }
       const markedSymbol = poem.m ? '<span class="h" aria-label="отмечено автором">♡</span>' : '';
       const shortDate = formatPoemDate(poem.d).replace(/ \d{4}$/, '');
-      html += `<li><a href="reader.html?p=${index + 1}"><span class="n">${index + 1}</span><span class="t">${esc(poem.t)}${markedSymbol}</span><span class="d">${shortDate}</span></a></li>`;
+      html += `<li><a href="reader.html?p=${poem.number}"><span class="n">${poem.number}</span><span class="t">${esc(poem.t)}${markedSymbol}</span><span class="d">${shortDate}</span></a></li>`;
     });
     html += '</ol>';
   }
