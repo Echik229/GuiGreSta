@@ -13,7 +13,7 @@ function renderIndexView() {
 
   let html = `<div class="view idx"><p class="meta">Стихи · № 1–${poemsList[poemsList.length - 1].number}</p>`;
   for (const year in yearsGroups) {
-    html += `<h2><span>${year}</span><span>${yearsGroups[year].length}</span></h2><ol>`;
+    html += `<h2><span>${yearsGroups[year].length}</span><span>${year}</span></h2><ol>`;
     yearsGroups[year].forEach((index) => {
       const poem = poemsList[index];
       const previous = poemsList[index - 1];
@@ -21,7 +21,7 @@ function renderIndexView() {
         html += `<li><span class="n">${n}.</span></li>`;
       }
       const markedSymbol = poem.m ? '<span class="h" aria-label="отмечено автором">♡</span>' : '';
-      const shortDate = poem.dateLabel ? esc(poem.dateLabel) : formatPoemDate(poem.d).replace(/ \d{4}$/, '');
+      const shortDate = poem.d2 ? formatPoemDateRange(poem.d, poem.d2, false) : formatPoemDate(poem.d).replace(/ \d{4}$/, '');
       html += `<li><a href="reader.html?v=67-1&p=${poem.number}"><span class="n">${poem.number}</span><span class="t">${esc(poem.t)}${markedSymbol}</span><span class="d">${shortDate}</span></a></li>`;
     });
     html += '</ol>';

@@ -55,26 +55,21 @@ function parsePoemsList(markdown) {
   poemsList.length = 0;
   let number = 1;
   markdown.split(/\r?\n/).forEach((line) => {
-    // Подпись даты после записи сохраняет совместимость со старой нумерацией.
-    const label = line.match(/^<!-- date: (.+) -->$/);
-    if (label && poemsList.length) {
-      poemsList[poemsList.length - 1].dateLabel = label[1];
-      return;
-    }
     // Отдельная строка «65.» резервирует следующий номер без стихотворения.
     if (line.trim() === `${number}.`) {
       number++;
       return;
     }
-    const match = line.match(/^(\[x\]|\[ \]) (\d{4}-\d{2}-\d{2}) \| ([^|]+?) \| (.+?)(?: \| (.+))?$/);
+    const match = line.match(/^(\[x\]|\[ \]) (\d{4}-\d{2}-\d{2})(?:\s*\/\s*(\d{4}-\d{2}-\d{2}))? \| ([^|]+?) \| (.+?)(?: \| (.+))?$/);
     if (match) {
       poemsList.push({
         number: number++,
         m: match[1] === '[x]',
         d: match[2],
-        f: match[3].trim(),
-        t: match[4],
-        e: match[5] || null,
+        d2: match[3] || null,
+        f: match[4].trim(),
+        t: match[5],
+        e: match[6] || null,
       });
     }
   });
@@ -285,4 +280,14 @@ const MONTHS_RU = ['января', 'февраля', 'марта', 'апреля
 function formatPoemDate(dateStr) {
   const [year, month, day] = dateStr.split('-');
   return (+day) + ' ' + MONTHS_RU[+month - 1] + ' ' + year;
+}
+
+function formatPoemDateRange(startStr, endStr, withYear = true) {
+  const [y1, m1, d1] = startStr.split('-');
+  const [y2, m2, d2] = endStr.split('-');
+  const suffix = withYear ? ` ${y2} года` : '';
+  if (y1 === y2 && m1 === m2) {
+    return `${+d1}-${+d2} ${MONTHS_RU[+m1 - 1]}${suffix}`;
+  }
+  return `${+d1} ${MONTHS_RU[+m1 - 1]} – ${+d2} ${MONTHS_RU[+m2 - 1]}${suffix}`;
 }
