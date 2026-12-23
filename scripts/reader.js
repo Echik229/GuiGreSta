@@ -55,10 +55,10 @@ async function renderPoemView(poemNumber) {
       <p class="end" aria-hidden="true">…</p>
       ${endNote ? `<p class="endtitle">${esc(endNote)}</p>` : ''}
       <div class="pn">
-        ${prevPoem ? `<a href="reader.html?p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
-        ${nextPoem ? `<a class="nx" href="reader.html?p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
+        ${prevPoem ? `<a href="reader.html?v=66-3&p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
+        ${nextPoem ? `<a class="nx" href="reader.html?v=66-3&p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
       </div>
-      <p class="back"><a href="poems.html">(к оглавлению)</a></p>
+      <p class="back"><a href="poems.html?v=66-3">(к оглавлению)</a></p>
     </article>
   `;
 
@@ -78,7 +78,30 @@ async function initReader() {
     return;
   }
 
-  await renderPoemView(getPoemNumberFromUrl());
+  let number = getPoemNumberFromUrl();
+  const hasNumber = n => poemsList.some(poem => poem.number === n);
+  // При устаревшем оглавлении запросим свежую копию один раз.
+  if ((number === 65 || number === 66) && !hasNumber(65) && !hasNumber(66)) {
+    try {
+      const response = await fetch(`./list.md?refresh=${Date.now()}`, { cache: 'no-store' });
+      if (!response.ok) throw new Error();
+      const text = await response.text();
+      parsePoemsList(text);
+      if (poemsList.length) store.set('cached_list_md', text);
+    } catch {
+      showLoadError('Не удалось обновить оглавление. Проверьте соединение и обновите страницу.');
+      return;
+    }
+  }
+
+  // Старое оглавление ссылалось на «Остров грез» как на 65-й стих.
+  // Когда номер 65 займёт отдельный текст, он получит приоритет.
+  if (number === 65 && !hasNumber(65) &&
+      poemsList.some(poem => poem.number === 66 && poem.f === 'ostrov-grez.md')) {
+    number = 66;
+    history.replaceState(null, '', 'reader.html?v=66-3&p=66');
+  }
+  await renderPoemView(number);
 }
 
 addEventListener('keydown', (event) => {
@@ -88,7 +111,7 @@ addEventListener('keydown', (event) => {
   const index = poemsList.findIndex(poem => poem.number === poemNumber);
   const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
   if (step && index >= 0 && poemsList[index + step]) {
-    location.href = `reader.html?p=${poemsList[index + step].number}`;
+    location.href = `reader.html?v=66-3&p=${poemsList[index + step].number}`;
   } else if (event.key === 'Escape') {
     location.href = 'poems.html';
   }

@@ -22,7 +22,7 @@ function renderIndexView() {
       }
       const markedSymbol = poem.m ? '<span class="h" aria-label="отмечено автором">♡</span>' : '';
       const shortDate = formatPoemDate(poem.d).replace(/ \d{4}$/, '');
-      html += `<li><a href="reader.html?p=${poem.number}"><span class="n">${poem.number}</span><span class="t">${esc(poem.t)}${markedSymbol}</span><span class="d">${shortDate}</span></a></li>`;
+      html += `<li><a href="reader.html?v=66-3&p=${poem.number}"><span class="n">${poem.number}</span><span class="t">${esc(poem.t)}${markedSymbol}</span><span class="d">${shortDate}</span></a></li>`;
     });
     html += '</ol>';
   }

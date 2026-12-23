@@ -84,7 +84,7 @@ async function loadPoemsList() {
     }
 
     try {
-      const response = await fetch('./list.md?v=66-2', { cache: 'no-cache' });
+      const response = await fetch('./list.md?v=66-3', { cache: 'no-cache' });
       if (response.ok) {
         const text = await response.text();
         store.set('cached_list_md', text);
