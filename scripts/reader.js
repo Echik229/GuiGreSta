@@ -16,10 +16,9 @@ function getPoemNumberFromUrl() {
 }
 
 async function renderPoemView(poemNumber) {
-  const index = poemsList.findIndex(poem => poem.number === poemNumber);
-  const currentPoem = poemsList[index];
-  const prevPoem = poemsList[index - 1];
-  const nextPoem = poemsList[index + 1];
+  const currentPoem = poemsList[poemNumber - 1];
+  const prevPoem = poemsList[poemNumber - 2];
+  const nextPoem = poemsList[poemNumber];
 
   if (!currentPoem) {
     showLoadError('Стихотворный номер не найден');
@@ -55,8 +54,8 @@ async function renderPoemView(poemNumber) {
       <p class="end" aria-hidden="true">…</p>
       ${endNote ? `<p class="endtitle">${esc(endNote)}</p>` : ''}
       <div class="pn">
-        ${prevPoem ? `<a href="reader.html?p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
-        ${nextPoem ? `<a class="nx" href="reader.html?p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
+        ${prevPoem ? `<a href="reader.html?p=${poemNumber - 1}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
+        ${nextPoem ? `<a class="nx" href="reader.html?p=${poemNumber + 1}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
       </div>
       <p class="back"><a href="poems.html">(к оглавлению)</a></p>
     </article>
@@ -78,17 +77,22 @@ async function initReader() {
     return;
   }
 
-  await renderPoemView(getPoemNumberFromUrl());
+  const poemNumber = getPoemNumberFromUrl();
+  if (poemNumber >= 1 && poemNumber <= poemsList.length) {
+    await renderPoemView(poemNumber);
+  } else {
+    showLoadError('Стихотворение с номером ' + poemNumber + ' не найдено');
+  }
 }
 
 addEventListener('keydown', (event) => {
   const poemNumber = getPoemNumberFromUrl();
   if (event.metaKey || event.ctrlKey || event.altKey) return;
 
-  const index = poemsList.findIndex(poem => poem.number === poemNumber);
-  const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
-  if (step && index >= 0 && poemsList[index + step]) {
-    location.href = `reader.html?p=${poemsList[index + step].number}`;
+  if (event.key === 'ArrowLeft' && poemNumber > 1) {
+    location.href = `reader.html?p=${poemNumber - 1}`;
+  } else if (event.key === 'ArrowRight' && poemNumber < poemsList.length) {
+    location.href = `reader.html?p=${poemNumber + 1}`;
   } else if (event.key === 'Escape') {
     location.href = 'poems.html';
   }
