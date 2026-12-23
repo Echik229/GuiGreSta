@@ -53,10 +53,17 @@ function showLoadError(message) {
 // Парсинг файла оглавления list.md
 function parsePoemsList(markdown) {
   poemsList.length = 0;
+  let number = 1;
   markdown.split(/\r?\n/).forEach((line) => {
+    // Отдельная строка «65.» резервирует следующий номер без стихотворения.
+    if (line.trim() === `${number}.`) {
+      number++;
+      return;
+    }
     const match = line.match(/^(\[x\]|\[ \]) (\d{4}-\d{2}-\d{2}) \| ([^|]+?) \| (.+?)(?: \| (.+))?$/);
     if (match) {
       poemsList.push({
+        number: number++,
         m: match[1] === '[x]',
         d: match[2],
         f: match[3].trim(),
@@ -81,7 +88,7 @@ async function loadPoemsList() {
       if (response.ok) {
         const text = await response.text();
         store.set('cached_list_md', text);
-        if (!poemsList.length) {
+        if (text !== cached || !poemsList.length) {
           parsePoemsList(text);
         }
       }
