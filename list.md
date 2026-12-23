@@ -62,5 +62,7 @@
 [x] 2026-11-15 | yadogub.md | Ядогуб
 [x] 2026-11-27 | a-zima-krasiva.md | А зима красива!
 [x] 2026-12-08 | krasota.md | Красота
-65.
+[ ] 2026-12-10 | vse-novoe-horosho-zapomnennoe-staroe.md | Все новое — хорошо запомненное старое
+<!-- date: 10-18 декабря 2026 года -->
 [ ] 2026-12-19 | ostrov-grez.md | Остров грез
+[ ] 2026-12-23 | nablyudateli.md | Наблюдатели

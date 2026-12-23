@@ -55,6 +55,12 @@ function parsePoemsList(markdown) {
   poemsList.length = 0;
   let number = 1;
   markdown.split(/\r?\n/).forEach((line) => {
+    // Подпись даты после записи сохраняет совместимость со старой нумерацией.
+    const label = line.match(/^<!-- date: (.+) -->$/);
+    if (label && poemsList.length) {
+      poemsList[poemsList.length - 1].dateLabel = label[1];
+      return;
+    }
     // Отдельная строка «65.» резервирует следующий номер без стихотворения.
     if (line.trim() === `${number}.`) {
       number++;
@@ -84,7 +90,7 @@ async function loadPoemsList() {
     }
 
     try {
-      const response = await fetch('./list.md?v=66-3', { cache: 'no-cache' });
+      const response = await fetch('./list.md?v=67-1', { cache: 'no-cache' });
       if (response.ok) {
         const text = await response.text();
         store.set('cached_list_md', text);
