@@ -28,7 +28,7 @@ async function renderPoemView(poemNumber) {
 
   appContainer.innerHTML = `
     <article class="view">
-      <p class="meta">${poemNumber} · ${formatPoemDate(currentPoem.d)}</p>
+      <p class="meta">${poemNumber} · ${esc(currentPoem.dateLabel || formatPoemDate(currentPoem.d))}</p>
       <h1>${esc(currentPoem.t)}</h1>
       <div class="hair"></div>
       <p class="loading">загружается…</p>
@@ -48,17 +48,17 @@ async function renderPoemView(poemNumber) {
 
   appContainer.innerHTML = `
     <article class="view">
-      <p class="meta">${poemNumber} · ${formatPoemDate(currentPoem.d)}</p>
+      <p class="meta">${poemNumber} · ${esc(currentPoem.dateLabel || formatPoemDate(currentPoem.d))}</p>
       <h1>${esc(poemData.title || currentPoem.t)}</h1>
       <div class="hair"></div>
       <div class="poem">${poemBodyHtml || '<p>…</p>'}</div>
       <p class="end" aria-hidden="true">…</p>
       ${endNote ? `<p class="endtitle">${esc(endNote)}</p>` : ''}
       <div class="pn">
-        ${prevPoem ? `<a href="reader.html?v=66-3&p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
-        ${nextPoem ? `<a class="nx" href="reader.html?v=66-3&p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
+        ${prevPoem ? `<a href="reader.html?v=67-1&p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
+        ${nextPoem ? `<a class="nx" href="reader.html?v=67-1&p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
       </div>
-      <p class="back"><a href="poems.html?v=66-3">(к оглавлению)</a></p>
+      <p class="back"><a href="poems.html?v=67-1">(к оглавлению)</a></p>
     </article>
   `;
 
@@ -99,7 +99,7 @@ async function initReader() {
   if (number === 65 && !hasNumber(65) &&
       poemsList.some(poem => poem.number === 66 && poem.f === 'ostrov-grez.md')) {
     number = 66;
-    history.replaceState(null, '', 'reader.html?v=66-3&p=66');
+    history.replaceState(null, '', 'reader.html?v=67-1&p=66');
   }
   await renderPoemView(number);
 }
@@ -111,7 +111,7 @@ addEventListener('keydown', (event) => {
   const index = poemsList.findIndex(poem => poem.number === poemNumber);
   const step = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
   if (step && index >= 0 && poemsList[index + step]) {
-    location.href = `reader.html?v=66-3&p=${poemsList[index + step].number}`;
+    location.href = `reader.html?v=67-1&p=${poemsList[index + step].number}`;
   } else if (event.key === 'Escape') {
     location.href = 'poems.html';
   }
