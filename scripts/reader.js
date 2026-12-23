@@ -28,7 +28,7 @@ async function renderPoemView(poemNumber) {
 
   appContainer.innerHTML = `
     <article class="view">
-      <p class="meta">${poemNumber} · ${esc(currentPoem.dateLabel || formatPoemDate(currentPoem.d))}</p>
+      <p class="meta">${poemNumber} · ${esc(currentPoem.d2 ? formatPoemDateRange(currentPoem.d, currentPoem.d2) : formatPoemDate(currentPoem.d))}</p>
       <h1>${esc(currentPoem.t)}</h1>
       <div class="hair"></div>
       <p class="loading">загружается…</p>
@@ -48,7 +48,7 @@ async function renderPoemView(poemNumber) {
 
   appContainer.innerHTML = `
     <article class="view">
-      <p class="meta">${poemNumber} · ${esc(currentPoem.dateLabel || formatPoemDate(currentPoem.d))}</p>
+      <p class="meta">${poemNumber} · ${esc(currentPoem.d2 ? formatPoemDateRange(currentPoem.d, currentPoem.d2) : formatPoemDate(currentPoem.d))}</p>
       <h1>${esc(poemData.title || currentPoem.t)}</h1>
       <div class="hair"></div>
       <div class="poem">${poemBodyHtml || '<p>…</p>'}</div>
