@@ -154,12 +154,12 @@ nav.sections a:hover {
   opacity: 0.85;
 }
 
-nav.sections a#nav-poems,
+nav.sections a:is(#nav-poems, #nav-books),
 nav.sections a[aria-current="page"] {
   opacity: 1;
 }
 
-nav.sections a#nav-poems:hover {
+nav.sections a:is(#nav-poems, #nav-books):hover {
   color: var(--ink);
   background-color: color-mix(in srgb, var(--mute) 10%, transparent);
 }
