@@ -128,11 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         largeFan.style.margin = '0';
         largeFan.style.zIndex = '99999';
 
-        // Измеряем скрытый веер с отступами и размером целевого оглавления.
-        const toPoems = link.id === 'nav-poems';
-        if (toPoems) document.body.classList.add('poems-index');
         const targetRect = document.getElementById('fan').getBoundingClientRect();
-        if (toPoems) document.body.classList.remove('poems-index');
 
         const deltaX = targetRect.left - startRect.left;
         const deltaY = targetRect.top - startRect.top;

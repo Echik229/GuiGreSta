@@ -543,9 +543,9 @@ body.home .mark {
 }
 
 
-/* На полях — только десктопное оглавление */
+/* На полях — десктопная версия */
 @media (min-width: 1024px) {
-  .poems-index .top {
+  body .top {
     position: fixed;
     inset: 0 auto 0 3.6vw;
     display: flex;
@@ -556,12 +556,12 @@ body.home .mark {
     background: transparent;
   }
 
-  .poems-index .mark svg {
+  body .mark svg {
     width: 68px;
     height: 40px;
   }
 
-  .poems-index nav.sections {
+  body nav.sections {
     flex-direction: column;
     align-items: flex-start;
     margin-top: 5vh;
@@ -569,7 +569,8 @@ body.home .mark {
     font-size: 17px;
   }
 
-  .poems-index nav.sections a {
+  body nav.sections a,
+  body nav.sections a[aria-current="page"] {
     padding-inline: 0;
     font-size: 1em;
     font-weight: 400;
@@ -577,20 +578,29 @@ body.home .mark {
     text-underline-offset: .48em;
   }
 
-  .poems-index nav.sections a:is(#nav-poems, #nav-books):hover {
+  body nav.sections a:is(#nav-poems, #nav-books):hover {
     background: transparent;
   }
 
-  .poems-index .tools {
+  body .tools {
     margin-top: auto;
     gap: 8px;
   }
 
-  .poems-index main {
+  body main {
     width: 52vw;
     max-width: 720px;
     padding: 11vh 0 12vh;
     transform: translateX(2.6vw);
+  }
+
+  .main-hero {
+    min-height: 77vh;
+  }
+
+  body.reader #nav-poems {
+    color: var(--ink);
+    text-decoration: underline 1px var(--mute);
   }
 
   .poems-index .idx h2[hidden] {
