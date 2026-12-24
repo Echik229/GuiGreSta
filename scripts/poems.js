@@ -30,6 +30,90 @@ function renderIndexView() {
   return html;
 }
 
+function setupDesktopIndex() {
+  const desktop = matchMedia('(min-width: 1024px)');
+  const groups = [...appContainer.querySelectorAll('h2')].map(heading => ({
+    heading,
+    year: heading.lastElementChild.textContent,
+    items: [...heading.nextElementSibling.children],
+    count: heading.firstElementChild.textContent
+  }));
+  const nav = document.createElement('nav');
+  nav.className = 'index-nav';
+  nav.setAttribute('aria-label', 'Годы и поиск');
+  nav.innerHTML = groups.map(({year}) => `<a href="#${year}">${year}</a>`).join('') + `
+    <input type="search" aria-label="Поиск по названию или номеру" placeholder="Название или номер" hidden>
+    <button aria-label="Поиск по стихам" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+        <circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/>
+      </svg>
+    </button>`;
+  const input = nav.querySelector('input');
+  const button = nav.querySelector('button');
+  const empty = document.createElement('p');
+  empty.className = 'legend';
+  empty.setAttribute('role', 'status');
+  empty.textContent = 'Ничего не найдено';
+  const legend = appContainer.querySelector('.legend');
+
+  function update() {
+    const query = input.value.trim().toLowerCase();
+    const selected = groups.find(group => '#' + group.year === location.hash) || groups[0];
+    let total = 0;
+    groups.forEach((group, i) => {
+      const active = selected === group && !query;
+      if (active) nav.children[i].setAttribute('aria-current', 'true');
+      else nav.children[i].removeAttribute('aria-current');
+      let matches = 0;
+      for (const item of group.items) {
+        const title = item.querySelector('.t')?.textContent;
+        const number = item.querySelector('.n').textContent;
+        item.hidden = !!query && !(title && (title.toLowerCase().includes(query) || number === query));
+        if (!item.hidden && title) matches++;
+      }
+      const visible = !desktop.matches || (query ? matches > 0 : active);
+      group.heading.hidden = group.heading.nextElementSibling.hidden = !visible;
+      group.heading.firstElementChild.textContent = query ? matches : group.count;
+      if (visible) total += matches;
+    });
+    empty.hidden = total > 0;
+    legend.hidden = !total;
+    handleScrollProgress();
+  }
+
+  function toggleSearch(open) {
+    input.hidden = !open;
+    button.setAttribute('aria-expanded', String(open));
+    if (open) input.focus();
+    else input.value = '';
+    update();
+  }
+
+  button.onclick = () => toggleSearch(input.hidden);
+  input.oninput = update;
+  input.onkeydown = event => {
+    if (event.key === 'Escape') {
+      toggleSearch(false);
+      button.focus();
+    }
+  };
+  nav.onclick = event => {
+    if (event.target.closest('a')) toggleSearch(false);
+  };
+  window.addEventListener('hashchange', update);
+  function syncLayout() {
+    if (desktop.matches) {
+      appContainer.querySelector('.meta').after(nav, empty);
+    } else {
+      nav.remove();
+      empty.remove();
+    }
+    toggleSearch(false);
+  }
+  desktop.addEventListener('change', syncLayout);
+  syncLayout();
+}
+
 async function initPoems() {
   if (appContainer) {
     appContainer.innerHTML = '<div class="view"><p class="loading">загружается…</p></div>';
@@ -42,6 +126,7 @@ async function initPoems() {
   }
   if (appContainer) {
     appContainer.innerHTML = renderIndexView();
+    setupDesktopIndex();
   }
   document.title = 'Стихи · Тихая страница';
   scrollTo(0, 0);

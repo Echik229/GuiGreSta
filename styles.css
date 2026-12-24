@@ -543,3 +543,121 @@ body.home .mark {
 }
 
 
+/* На полях — десктопная версия */
+@media (min-width: 1024px) {
+  body .top {
+    position: fixed;
+    inset: 0 auto 0 3.6vw;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 3.5vh 0 5vh;
+    overflow-y: auto;
+    background: transparent;
+  }
+
+  body .mark svg {
+    width: 68px;
+    height: 40px;
+  }
+
+  body nav.sections {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 5vh;
+    gap: 1.25em;
+    font-size: 17px;
+  }
+
+  body nav.sections a,
+  body nav.sections a[aria-current="page"] {
+    padding-inline: 0;
+    font-size: 1em;
+    font-weight: 400;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .48em;
+  }
+
+  body nav.sections a:is(#nav-poems, #nav-books):hover {
+    background: transparent;
+  }
+
+  body .tools {
+    margin-top: auto;
+    gap: 8px;
+  }
+
+  body main {
+    width: 52vw;
+    max-width: 720px;
+    padding: 11vh 0 12vh;
+    transform: translateX(2.6vw);
+  }
+
+  .main-hero {
+    min-height: 77vh;
+  }
+
+  body.reader #nav-poems {
+    color: var(--ink);
+    text-decoration: underline 1px var(--mute);
+  }
+
+  .poems-index .idx h2[hidden] {
+    display: none;
+  }
+
+  .poems-index .idx h2 {
+    flex-direction: row-reverse;
+    margin-top: 2em;
+  }
+
+  .poems-index .idx li a {
+    padding-block: .44em;
+  }
+
+  .poems-index .meta, .poems-index .idx h2, .index-nav,
+  .poems-index .idx :is(.n, .d) {
+    font-family: system-ui, sans-serif;
+    letter-spacing: .03em;
+  }
+
+  .index-nav {
+    display: flex;
+    align-items: center;
+    gap: 1.8em;
+    margin-top: 3em;
+    color: var(--mute);
+    font-size: .8em;
+  }
+
+  .index-nav a {
+    text-decoration: none;
+  }
+
+  .index-nav a[aria-current] {
+    color: var(--accent);
+    text-decoration: underline 1px;
+    text-underline-offset: .6em;
+  }
+
+  .index-nav button {
+    display: grid;
+    place-items: center;
+    margin-left: auto;
+    padding: .5em 0 .5em .5em;
+  }
+
+  .index-nav :is(button, a):hover {
+    color: var(--ink);
+  }
+
+  .index-nav input {
+    min-width: 0;
+    flex: 1;
+    color: var(--ink);
+    font: inherit;
+    border: 0;
+    background: transparent;
+  }
+}

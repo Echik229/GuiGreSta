@@ -128,11 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         largeFan.style.margin = '0';
         largeFan.style.zIndex = '99999';
 
-        const targetMark = document.querySelector('.mark');
-        const originalVisibility = targetMark.style.visibility;
-        targetMark.style.visibility = 'visible';
-        const targetRect = targetMark.getBoundingClientRect();
-        targetMark.style.visibility = originalVisibility;
+        const targetRect = document.getElementById('fan').getBoundingClientRect();
 
         const deltaX = targetRect.left - startRect.left;
         const deltaY = targetRect.top - startRect.top;
