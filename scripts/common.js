@@ -262,9 +262,6 @@ if (biggerBtn) {
   };
 }
 
-const savedTheme = store.get('theme');
-if (savedTheme) rootElement.dataset.theme = savedTheme;
-
 if (themeBtn) {
   themeBtn.onclick = () => {
     const isDark = rootElement.dataset.theme

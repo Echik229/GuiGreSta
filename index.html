@@ -2,6 +2,14 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<script>
+  try {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+  } catch {
+    // Без доступа к хранилищу используем системную тему.
+  }
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Тихая страница</title>
 
