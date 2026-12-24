@@ -53,7 +53,7 @@ async function renderPoemView(poemNumber) {
       <div class="hair"></div>
       <div class="poem">${poemBodyHtml || '<p>…</p>'}</div>
       <p class="end" aria-hidden="true">…</p>
-      ${endNote ? `<p class="endtitle">${esc(endNote)}</p>` : ''}
+      ${endNote ? `<p class="endtitle">${renderInlineMarkdown(esc(endNote))}</p>` : ''}
       <div class="pn">
         ${prevPoem ? `<a href="reader.html?v=67-1&p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
         ${nextPoem ? `<a class="nx" href="reader.html?v=67-1&p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
