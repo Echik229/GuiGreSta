@@ -6,6 +6,27 @@ document.addEventListener('DOMContentLoaded', () => {
   const largeFan = document.getElementById('large-fan');
   const quoteContainer = document.getElementById('quote-container');
 
+  // В «Книгах» веер остаётся в шапке.
+  const booksFan = !largeFan && quoteContainer && document.getElementById('fan');
+  const animateBooks = booksFan && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let entering, exiting;
+  let leaving = false;
+
+  if (animateBooks) {
+    const showBooks = () => {
+      exiting?.cancel();
+      leaving = false;
+      animateFanProgress(booksFan, 0, 1, 1000, null, () => leaving);
+      entering = quoteContainer.animate([{opacity: 0}, {opacity: 1}], {
+        duration: 800, delay: 300, easing: 'ease', fill: 'backwards'
+      });
+    };
+    showBooks();
+    window.addEventListener('pageshow', event => {
+      if (event.persisted) showBooks();
+    });
+  }
+
   // --- ОБРАТНЫЙ ПЕРЕХОД (с другой страницы на главную при клике на веер в шапке) ---
   const animDataStr = sessionStorage.getItem('anim_from_rect');
   if (animDataStr && largeFan) {
@@ -67,6 +88,25 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     // 1. Прямой переход с главной на другую страницу
     const link = e.target.closest('a');
+    if (booksFan && (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey)) return;
+    if (animateBooks && link?.matches('#nav-poems, .mark')) {
+      e.preventDefault();
+      if (leaving) return;
+      leaving = true;
+      const opacity = getComputedStyle(quoteContainer).opacity;
+      entering.cancel();
+      exiting = quoteContainer.animate([{opacity}, {opacity: 0}], {
+        duration: 200, easing: 'ease', fill: 'forwards'
+      });
+      animateFanProgress(booksFan, 1, 0, 400, () => {
+        if (link.matches('.mark')) {
+          const rect = booksFan.getBoundingClientRect();
+          sessionStorage.setItem('anim_from_rect', JSON.stringify(rect));
+        }
+        location.href = link.href;
+      });
+      return;
+    }
     if (link) {
       const href = link.getAttribute('href');
       if (href && !href.startsWith('#') && !href.startsWith('javascript') && href !== 'index.html' && href !== './index.html' && largeFan && largeFan.getBoundingClientRect().top >= 0) {
@@ -185,7 +225,7 @@ function getOrderedRays(svgElement) {
   return raysData.map(d => domRays[d.index]);
 }
 
-function animateFanProgress(svgElement, fromFilled, toFilled, duration, onComplete) {
+function animateFanProgress(svgElement, fromFilled, toFilled, duration, onComplete, cancelled) {
   const rays = getOrderedRays(svgElement);
   const floorLine = svgElement.querySelector('.floor');
   const totalRays = rays.length;
@@ -193,6 +233,7 @@ function animateFanProgress(svgElement, fromFilled, toFilled, duration, onComple
   const startTime = performance.now();
 
   function frame(now) {
+    if (cancelled?.()) return;
     const elapsed = now - startTime;
     const progress = Math.min(1, elapsed / duration);
     const eased = 1 - Math.pow(1 - progress, 3);
