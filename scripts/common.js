@@ -272,6 +272,14 @@ if (themeBtn) {
       : matchMedia('(prefers-color-scheme:dark)').matches;
     rootElement.dataset.theme = isDark ? 'light' : 'dark';
     store.set('theme', rootElement.dataset.theme);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const icon = themeBtn.querySelector('svg');
+      icon.querySelector('circle').style.fill = 'var(--bg)';
+      icon.animate([
+        { transform: `rotate(${isDark ? 180 : -180}deg)` },
+        { transform: 'rotate(0deg)' }
+      ], { duration: 360, easing: 'ease-in-out' });
+    }
   };
 }
 
