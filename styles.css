@@ -339,8 +339,41 @@ h1 {
   margin-left: auto;
 }
 
+/* Общая ячейка сохраняет высоту при смене темы. */
+.home .main-quote,
 .pn small {
-  display: block;
+  display: grid;
+}
+
+.home .main-quote > div,
+.pn small span {
+  grid-area: 1 / 1;
+}
+
+.home .main-quote > div:not(.selected),
+.dark-only {
+  visibility: hidden;
+}
+
+:root[data-theme="dark"] .dark-only {
+  visibility: visible;
+}
+
+:root[data-theme="dark"] .light-only {
+  visibility: hidden;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .dark-only {
+    visibility: visible;
+  }
+
+  :root:not([data-theme]) .light-only {
+    visibility: hidden;
+  }
+}
+
+.pn small {
   font-size: .8em;
   letter-spacing: .12em;
   text-transform: uppercase;

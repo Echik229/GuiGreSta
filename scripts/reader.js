@@ -52,11 +52,11 @@ async function renderPoemView(poemNumber) {
       <h1>${esc(poemData.title || currentPoem.t)}</h1>
       <div class="hair"></div>
       <div class="poem">${poemBodyHtml || '<p>…</p>'}</div>
-      <p class="end" aria-hidden="true">…</p>
+      <p class="end dark-only" aria-hidden="true">…</p>
       ${endNote ? `<p class="endtitle">${renderInlineMarkdown(esc(endNote))}</p>` : ''}
       <div class="pn">
-        ${prevPoem ? `<a href="reader.html?v=67-1&p=${prevPoem.number}" rel="prev"><small>← раньше</small>${esc(prevPoem.t)}</a>` : '<span></span>'}
-        ${nextPoem ? `<a class="nx" href="reader.html?v=67-1&p=${nextPoem.number}" rel="next"><small>позже →</small>${esc(nextPoem.t)}</a>` : ''}
+        ${prevPoem ? `<a href="reader.html?v=67-1&p=${prevPoem.number}" rel="prev"><small><span class="dark-only">← раньше</span><span class="light-only">← предыдущий лист</span></small>${esc(prevPoem.t)}</a>` : '<span></span>'}
+        ${nextPoem ? `<a class="nx" href="reader.html?v=67-1&p=${nextPoem.number}" rel="next"><small><span class="dark-only">позже →</span><span class="light-only">следующий лист →</span></small>${esc(nextPoem.t)}</a>` : ''}
       </div>
       <p class="back"><a href="poems.html?v=67-1">(к оглавлению)</a></p>
     </article>

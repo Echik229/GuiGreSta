@@ -57,15 +57,35 @@ async function loadAndDisplayQuote() {
     const response = await fetch('./quotes.md', { cache: 'no-cache' });
     if (!response.ok) throw new Error('quotes.md: HTTP ' + response.status);
     const text = await response.text();
-    const quotes = parseQuotes(text);
-    if (!quotes.length) throw new Error('quotes.md пуст');
+    const sections = { dark: [], light: [] };
+    const parts = text.split(/^\/\/(dark|light)[ \t]*\r?$/m);
+    for (let i = 1; i < parts.length; i += 2) {
+      sections[parts[i]] = parseQuotes(parts[i + 1]).map(quote => {
+        const item = document.createElement('div');
+        item.innerHTML = `<p>${esc(quote.text)}</p>` +
+          (quote.author ? `<cite>${esc(quote.author)}</cite>` : '');
+        quoteContainer.append(item);
+        return item;
+      });
+    }
 
-    const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+    const system = matchMedia('(prefers-color-scheme: dark)');
+    let active;
+    function updateQuote() {
+      const theme = document.documentElement.dataset.theme || (system.matches ? 'dark' : 'light');
+      const quotes = sections[theme];
+      active?.classList.remove('selected');
+      active = quotes[Math.floor(Math.random() * quotes.length)];
+      active?.classList.add('selected');
+    }
 
-    quoteContainer.innerHTML = `
-      <p>${esc(randomQuote.text)}</p>
-      ${randomQuote.author ? `<cite>${esc(randomQuote.author)}</cite>` : ''}
-    `;
+    updateQuote();
+    new MutationObserver(updateQuote).observe(document.documentElement, {
+      attributeFilter: ['data-theme']
+    });
+    system.addEventListener('change', () => {
+      if (!document.documentElement.dataset.theme) updateQuote();
+    });
   } catch (err) {
     quoteContainer.innerHTML = `<p class="loading">Не удалось загрузить цитату</p>`;
   }
