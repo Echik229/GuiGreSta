@@ -96,7 +96,6 @@ async function initIndex() {
   loadAndDisplayQuote();
   // Предзагрузка оглавления в фон, чтобы переход был мгновенным
   loadPoemsList().catch(() => {});
-  document.title = 'Тихая страница';
   scrollTo(0, 0);
 }
 

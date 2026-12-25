@@ -62,7 +62,7 @@ async function renderPoemView(poemNumber) {
     </article>
   `;
 
-  document.title = (poemData.title || currentPoem.t) + ' · Тихая страница';
+  setTabPageTitle(poemData.title || currentPoem.t);
   scrollTo(0, 0);
   handleScrollProgress();
 }

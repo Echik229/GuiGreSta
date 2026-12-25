@@ -248,6 +248,30 @@ applyFontSize();
 const smallerBtn = $('#smaller');
 const biggerBtn = $('#bigger');
 const themeBtn = $('#theme');
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const tabIcon = $('#tab-icon');
+let tabTitlePrefix = document.title.replace(/(^| · )Тихая страница$/, '$1');
+
+function isDarkTheme() {
+  const theme = rootElement.dataset.theme;
+  return theme ? theme === 'dark' : systemTheme.matches;
+}
+
+function updateTabIdentity() {
+  const dark = isDarkTheme();
+  document.title = tabTitlePrefix + (dark ? 'Тихая страница' : 'Театр строк');
+  tabIcon.setAttribute('href', dark ? 'resources/icon.svg' : 'resources/icon-light.svg');
+}
+
+function setTabPageTitle(title) {
+  tabTitlePrefix = title + ' · ';
+  updateTabIdentity();
+}
+
+updateTabIdentity();
+systemTheme.addEventListener('change', () => {
+  if (!rootElement.dataset.theme) updateTabIdentity();
+});
 
 if (smallerBtn) {
   smallerBtn.onclick = () => {
@@ -264,11 +288,10 @@ if (biggerBtn) {
 
 if (themeBtn) {
   themeBtn.onclick = () => {
-    const isDark = rootElement.dataset.theme
-      ? rootElement.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme:dark)').matches;
+    const isDark = isDarkTheme();
     rootElement.dataset.theme = isDark ? 'light' : 'dark';
     store.set('theme', rootElement.dataset.theme);
+    updateTabIdentity();
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
       const icon = themeBtn.querySelector('svg');
       icon.querySelector('circle').style.fill = 'var(--bg)';
