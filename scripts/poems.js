@@ -128,7 +128,6 @@ async function initPoems() {
     appContainer.innerHTML = renderIndexView();
     setupDesktopIndex();
   }
-  document.title = 'Стихи · Тихая страница';
   scrollTo(0, 0);
   handleScrollProgress();
 }
