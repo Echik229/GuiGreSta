@@ -578,9 +578,35 @@ body.home .mark {
   pointer-events: none;
 }
 
+#home-site-name {
+  margin: 0 max(16px, 4vw, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) 16px;
+  color: var(--mute);
+  font: 13px/1.5 var(--serif);
+  min-block-size: 1.5em;
+  text-align: right;
+}
+
+@media (width < 1024px) {
+  body.home {
+    display: grid;
+    grid-template-rows: auto auto 1fr;
+    min-height: 100svh;
+  }
+
+  #home-site-name {
+    align-self: end;
+  }
+}
+
 
 /* На полях — десктопная версия */
 @media (min-width: 1024px) {
+  #home-site-name {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+  }
+
   body .top {
     position: fixed;
     inset: 0 auto 0 3.6vw;

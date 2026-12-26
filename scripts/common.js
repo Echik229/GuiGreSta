@@ -250,6 +250,7 @@ const biggerBtn = $('#bigger');
 const themeBtn = $('#theme');
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
 const tabIcon = $('#tab-icon');
+const homeSiteName = $('#home-site-name');
 let tabTitlePrefix = document.title.replace(/(^| · )Тихая страница$/, '$1');
 
 function isDarkTheme() {
@@ -259,7 +260,9 @@ function isDarkTheme() {
 
 function updateTabIdentity() {
   const dark = isDarkTheme();
-  document.title = tabTitlePrefix + (dark ? 'Тихая страница' : 'Театр строк');
+  const siteName = dark ? 'Тихая страница' : 'Театр строк';
+  document.title = tabTitlePrefix + siteName;
+  if (homeSiteName) homeSiteName.textContent = siteName;
   tabIcon.setAttribute('href', dark ? 'resources/icon.svg' : 'resources/icon-light.svg');
 }
 
