@@ -37,7 +37,7 @@
 [ ] 2026-01-13 | bran.md | Брань
 [ ] 2026-01-27 | izba.md | Изба
 [x] 2026-02-07 | v-tishine-ni-dushi.md | В тишине ни души
-[ ] 2026-02-09 | chernoe-solnce.md | Черное солнце
+[ ] 2026-02-09 | chernoe-solnce.md | Чёрное солнце
 [ ] 2026-02-12 | vina.md | Вина
 [ ] 2026-02-14 | koika.md | Койка
 [x] 2026-02-27 | chuzhoi.md | Чужой
@@ -62,6 +62,6 @@
 [x] 2026-11-15 | yadogub.md | Ядогуб
 [x] 2026-11-27 | a-zima-krasiva.md | А зима красива!
 [x] 2026-12-08 | krasota.md | Красота
-[ ] 2026-12-10 / 2026-12-18 | vse-novoe-horosho-zapomnennoe-staroe.md | Все новое — хорошо запомненное старое
-[ ] 2026-12-19 | ostrov-grez.md | Остров грез
+[ ] 2026-12-10 / 2026-12-18 | vse-novoe-horosho-zapomnennoe-staroe.md | Всё новое — хорошо запомненное старое
+[ ] 2026-12-19 | ostrov-grez.md | Остров грёз
 [ ] 2026-12-23 | nablyudateli.md | Наблюдатели
