@@ -55,11 +55,14 @@ function parsePoemsList(markdown) {
   poemsList.length = 0;
   let number = 1;
   markdown.split(/\r?\n/).forEach((line) => {
-    // Отдельная строка «65.» резервирует следующий номер без стихотворения.
+    // Строка с номером и точкой резервирует место для будущего стиха
     if (line.trim() === `${number}.`) {
       number++;
       return;
     }
+    // Последнее поле с названием цикла отделяем до разбора необязательной подписи.
+    const cycle = line.match(/ \| цикл: (.+)$/);
+    if (cycle) line = line.slice(0, cycle.index);
     const match = line.match(/^(\[x\]|\[ \]) (\d{4}-\d{2}-\d{2})(?:\s*\/\s*(\d{4}-\d{2}-\d{2}))? \| ([^|]+?) \| (.+?)(?: \| (.+))?$/);
     if (match) {
       poemsList.push({
@@ -69,6 +72,7 @@ function parsePoemsList(markdown) {
         d2: match[3] || null,
         f: match[4].trim(),
         t: match[5],
+        cycle: cycle ? cycle[1].trim() : null,
         e: match[6] || null,
       });
     }
@@ -76,6 +80,7 @@ function parsePoemsList(markdown) {
 }
 
 async function loadPoemsList() {
+  // При одновременных запросах оглавления все вызывающие функции ждут одну загрузку.
   if (poemsReadyPromise) return poemsReadyPromise;
   poemsReadyPromise = (async () => {
     // Быстрая загрузка из кэша localStorage для мгновенного рендеринга без задержки сети
@@ -223,6 +228,7 @@ function updateFanLights(fraction) {
   fanRays.forEach((ray, index) => ray.classList.toggle('on', index < activeCount));
 }
 
+// По доле прокрученной страницы определяем, сколько лучей веера подсветить.
 function handleScrollProgress() {
   const maxScroll = document.documentElement.scrollHeight - innerHeight;
   const progressFraction = maxScroll > 0 ? Math.min(1, scrollY / maxScroll) : (fanRays.length ? 0 : 1);
@@ -253,11 +259,13 @@ const tabIcon = $('#tab-icon');
 const homeSiteName = $('#home-site-name');
 let tabTitlePrefix = document.title.replace(/(^| · )Тихая страница$/, '$1');
 
+// Ручной выбор темы имеет приоритет над системной настройкой.
 function isDarkTheme() {
   const theme = rootElement.dataset.theme;
   return theme ? theme === 'dark' : systemTheme.matches;
 }
 
+// Синхронизируем название на главной и значок вкладки, сохраняя заголовок раздела или стиха.
 function updateTabIdentity() {
   const dark = isDarkTheme();
   const siteName = dark ? 'Тихая страница' : 'Театр строк';

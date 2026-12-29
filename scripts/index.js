@@ -28,6 +28,7 @@ function initLargeFan() {
   largeFanElement.innerHTML = svgContent;
 }
 
+// Внутри секции три дефиса разделяют цитаты, а последняя строка с тире задаёт подпись.
 function parseQuotes(markdown) {
   const blocks = markdown.split(/\n\s*---\s*\n/);
   const quotes = [];
@@ -56,6 +57,7 @@ async function loadAndDisplayQuote() {
   try {
     const response = await fetch('./quotes.md', { cache: 'no-cache' });
     if (!response.ok) throw new Error('quotes.md: HTTP ' + response.status);
+    // Маркеры тем остаются в нечётных элементах массива, за каждым идёт текст секции.
     const text = await response.text();
     const sections = { dark: [], light: [] };
     const parts = text.split(/^\/\/(dark|light)[ \t]*\r?$/m);
@@ -71,6 +73,7 @@ async function loadAndDisplayQuote() {
 
     const system = matchMedia('(prefers-color-scheme: dark)');
     let active;
+    // Меняем видимую цитату в общей ячейке, чтобы веер сохранял положение.
     function updateQuote() {
       const theme = document.documentElement.dataset.theme || (system.matches ? 'dark' : 'light');
       const quotes = sections[theme];

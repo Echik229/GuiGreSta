@@ -85,6 +85,7 @@ button {
    Header & Navigation
    ========================================================================== */
 
+/* Закрепляем меню и настройки у верхнего края при прокрутке. */
 .top {
   position: sticky;
   top: 0;
@@ -211,6 +212,7 @@ nav.sections a[aria-current="page"] {
   height: 18px;
 }
 
+/* На узком экране переносим разделы во второй ряд под веером и кнопками. */
 @media (max-width: 560px) {
   .top {
     grid-template-columns: auto 1fr;
@@ -279,12 +281,14 @@ h1 {
   opacity: .7;
 }
 
+/* Подбираем ширину блока по самой длинной строке в пределах страницы. */
 .poem {
   width: max-content;
   max-width: 100%;
   margin: 0 auto;
 }
 
+/* Сдвигаем продолжение длинной строки вправо, чтобы его было видно при переносе. */
 .poem p {
   margin: 0 0 1.45em;
   padding-left: 1.6em;
@@ -426,6 +430,7 @@ h1 {
   padding: 0;
 }
 
+/* Номер и дата занимают крайние колонки, заголовку достаётся оставшееся место. */
 .idx li a {
   display: grid;
   grid-template-columns: 2.2em 1fr auto;
@@ -433,6 +438,46 @@ h1 {
   gap: .4em;
   padding: .28em 0;
   text-decoration: none;
+}
+
+.cycle-label {
+  color: var(--mute);
+  font-size: .95em;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: .25em;
+}
+
+/* Общий отступ номера и подписи цикла. */
+.idx li {
+  --cycle-indent: .85em;
+}
+
+.idx .cycle-label {
+  text-align: left;
+  margin: 0;
+  /* У подписи шрифт .95em, поэтому компенсируем разницу размеров. */
+  margin-inline-start: calc(var(--cycle-indent) / .95);
+}
+
+.idx ol:has(> li:first-child > .cycle-label) {
+  margin-top: .72em;
+}
+
+/* Сразу под заголовком года достаточно его линии. */
+.idx li:not([hidden]) ~ li:has(> .cycle-label:not([hidden]))::before,
+.idx li:has(> .cycle-label):not(:has(~ li:not([hidden]) > .cycle-label[hidden]))::after {
+  content: "";
+  display: block;
+  width: 4.5em;
+  border-top: 1px solid var(--mute);
+  margin-block: .72em;
+  opacity: .48;
+}
+
+/* Отступ слева сохраняет правый край колонки дат. */
+.idx li .cycle-label + a {
+  padding-inline-start: var(--cycle-indent);
 }
 
 .idx li .n {
@@ -586,6 +631,7 @@ body.home .mark {
   text-align: right;
 }
 
+/* На короткой странице свободное место перед названием прижимает его к нижнему краю. */
 @media (width < 1024px) {
   body.home {
     display: grid;
