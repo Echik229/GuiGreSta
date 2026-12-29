@@ -59,7 +59,7 @@ async function renderPoemView(poemNumber) {
       <h1>${esc(poemData.title || currentPoem.t)}</h1>
       <div class="hair"></div>
       <div class="poem">${poemBodyHtml || '<p>…</p>'}</div>
-      <p class="end dark-only" aria-hidden="true">…</p>
+      <p class="end" aria-hidden="true"><span class="dark-only">…</span><span class="light-only">✦</span></p>
       ${endNote ? `<p class="endtitle">${renderInlineMarkdown(esc(endNote))}</p>` : ''}
       <div class="pn">
         ${prevPoem ? `<a href="reader.html?v=67-1&p=${prevPoem.number}" rel="prev"><small><span class="dark-only">← раньше</span><span class="light-only">← предыдущий лист</span></small>${esc(prevPoem.t)}</a>` : '<span></span>'}

@@ -305,11 +305,25 @@ h1 {
 }
 
 .end {
+  display: grid;
   text-align: center;
   color: var(--mute);
-  letter-spacing: .5em;
   margin: 2.6em 0 0;
+}
+
+.end > span {
+  grid-area: 1 / 1;
+}
+
+.end .dark-only {
+  letter-spacing: .5em;
   padding-left: .5em;
+}
+
+.end .light-only {
+  align-self: center;
+  color: var(--mute);
+  font-size: 0.9em;
 }
 
 .endtitle {
