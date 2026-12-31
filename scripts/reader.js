@@ -4,6 +4,7 @@
 
 const appContainer = $('#app');
 
+// Поддерживаем прямые ссылки и старые адреса с номером после решётки.
 function getPoemNumberFromUrl() {
   const urlParams = new URLSearchParams(location.search);
   const pParam = urlParams.get('p') || urlParams.get('id');
@@ -16,6 +17,7 @@ function getPoemNumberFromUrl() {
 }
 
 async function renderPoemView(poemNumber) {
+  // Ищем соседние стихи по порядку в оглавлении, чтобы пропускать свободные номера.
   const index = poemsList.findIndex(poem => poem.number === poemNumber);
   const currentPoem = poemsList[index];
   const prevPoem = poemsList[index - 1];
@@ -26,9 +28,12 @@ async function renderPoemView(poemNumber) {
     return;
   }
 
+  // Показываем цикл и во время загрузки текста.
+  const cycleLabel = currentPoem.cycle ? `<div class="cycle-label">${esc(currentPoem.cycle)}</div>` : '';
   appContainer.innerHTML = `
     <article class="view">
       <p class="meta">${poemNumber} · ${esc(currentPoem.d2 ? formatPoemDateRange(currentPoem.d, currentPoem.d2) : formatPoemDate(currentPoem.d))}</p>
+      ${cycleLabel}
       <h1>${esc(currentPoem.t)}</h1>
       <div class="hair"></div>
       <p class="loading">загружается…</p>
@@ -43,16 +48,18 @@ async function renderPoemView(poemNumber) {
     return;
   }
 
+  // Подпись из файла стихотворения имеет приоритет над подписью из оглавления.
   const endNote = poemData.end || currentPoem.e;
   const poemBodyHtml = poemData.blocks.map(renderBlockHtml).join('');
 
   appContainer.innerHTML = `
     <article class="view">
       <p class="meta">${poemNumber} · ${esc(currentPoem.d2 ? formatPoemDateRange(currentPoem.d, currentPoem.d2) : formatPoemDate(currentPoem.d))}</p>
+      ${cycleLabel}
       <h1>${esc(poemData.title || currentPoem.t)}</h1>
       <div class="hair"></div>
       <div class="poem">${poemBodyHtml || '<p>…</p>'}</div>
-      <p class="end dark-only" aria-hidden="true">…</p>
+      <p class="end" aria-hidden="true"><span class="dark-only">…</span><span class="light-only">✦</span></p>
       ${endNote ? `<p class="endtitle">${renderInlineMarkdown(esc(endNote))}</p>` : ''}
       <div class="pn">
         ${prevPoem ? `<a href="reader.html?v=67-1&p=${prevPoem.number}" rel="prev"><small><span class="dark-only">← раньше</span><span class="light-only">← предыдущий лист</span></small>${esc(prevPoem.t)}</a>` : '<span></span>'}
@@ -81,7 +88,7 @@ async function initReader() {
   let number = getPoemNumberFromUrl();
   const hasNumber = n => poemsList.some(poem => poem.number === n);
   // При устаревшем оглавлении запросим свежую копию один раз.
-  if ((number === 65 || number === 66) && !hasNumber(65) && !hasNumber(66)) {
+  if (!hasNumber(number)) {
     try {
       const response = await fetch(`./list.md?refresh=${Date.now()}`, { cache: 'no-store' });
       if (!response.ok) throw new Error();
@@ -94,15 +101,17 @@ async function initReader() {
     }
   }
 
-  // Старое оглавление ссылалось на «Остров грез» как на 65-й стих.
-  // Когда номер 65 займёт отдельный текст, он получит приоритет.
-  if (number === 65 && !hasNumber(65) &&
-      poemsList.some(poem => poem.number === 66 && poem.f === 'ostrov-grez.md')) {
-    number = 66;
-    history.replaceState(null, '', 'reader.html?v=67-1&p=66');
-  }
+
   await renderPoemView(number);
 }
+
+// Обновляем стих при изменении старой ссылки с #.
+window.addEventListener('hashchange', () => {
+  const params = new URLSearchParams(location.search);
+  if (!params.has('p') && !params.has('id')) {
+    initReader();
+  }
+});
 
 addEventListener('keydown', (event) => {
   const poemNumber = getPoemNumberFromUrl();

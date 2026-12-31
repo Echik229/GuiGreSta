@@ -128,6 +128,7 @@ document.addEventListener('DOMContentLoaded', () => {
         largeFan.style.margin = '0';
         largeFan.style.zIndex = '99999';
 
+        // Измеряем сам веер, чтобы в конце движения он совпал со значком в шапке.
         const targetRect = document.getElementById('fan').getBoundingClientRect();
 
         const deltaX = targetRect.left - startRect.left;
@@ -221,6 +222,7 @@ function getOrderedRays(svgElement) {
   return raysData.map(d => domRays[d.index]);
 }
 
+// Одна анимация управляет раскрытием и сворачиванием веера по доле подсвеченных лучей.
 function animateFanProgress(svgElement, fromFilled, toFilled, duration, onComplete, cancelled) {
   const rays = getOrderedRays(svgElement);
   const floorLine = svgElement.querySelector('.floor');
